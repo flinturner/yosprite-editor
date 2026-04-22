@@ -5,6 +5,8 @@ Inspired by Aseprite. No install required.
 
 **Try it live → https://yosprite.com**
 
+![YoSprite editor](docs/hero.png)
+
 ## Features
 
 - **Drawing** — pencil, brush (sizes/shapes), eraser, bucket fill, line, rectangle,
