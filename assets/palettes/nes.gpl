@@ -1,0 +1,58 @@
+GIMP Palette
+Name: NES
+Columns: 16
+#
+124 124 124	Gray
+  0  00 252	Blue
+  0   0 188	Dark Blue
+ 68  40 188	Purple
+148   0 132	Magenta
+168   0  32	Red
+168  16   0	Dark Red
+136  20   0	Brown
+ 80  48   0	Dark Brown
+  0 120   0	Dark Green
+  0 104   0	Forest
+  0  88   0	Pine
+  0  64  88	Teal
+  0   0   0	Black
+188 188 188	Silver
+  0 120 248	Light Blue
+  0  88 248	Royal Blue
+104  68 252	Lavender
+216   0 204	Pink
+228   0  88	Hot Pink
+248  56   0	Orange
+228  92  16	Rust
+172 124   0	Gold
+  0 184   0	Green
+  0 168   0	Lime
+  0 168  68	Mint
+  0 136 136	Cyan
+248 248 248	White
+ 60 188 252	Sky
+104 136 252	Periwinkle
+152 120 248	Lilac
+248 120 248	Fuchsia
+248  88 152	Coral
+248 120  88	Peach
+252 160  68	Tangerine
+248 184   0	Amber
+184 248  24	Chartreuse
+ 88 216  84	Spring
+ 88 248 152	Aqua
+  0 232 216	Turquoise
+120 120 120	Dark Gray
+188 188 188	Light Silver
+168 204 236	Ice Blue
+188 188 252	Violet
+212 178 236	Orchid
+236 174 236	Rose
+252 174 196	Salmon
+252 204 168	Cream
+248 216 120	Lemon
+216 248 120	Lime Cream
+184 248 184	Mint Cream
+184 248 216	Seafoam
+  0 252 252	Neon Cyan
+248 216 248	Pale Pink

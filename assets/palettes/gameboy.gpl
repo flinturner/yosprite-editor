@@ -1,0 +1,8 @@
+GIMP Palette
+Name: GameBoy
+Columns: 4
+#
+ 15  56  15	Darkest
+ 48  98  48	Dark
+139 172  15	Light
+155 188  15	Lightest

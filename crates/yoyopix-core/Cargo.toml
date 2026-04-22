@@ -1,0 +1,12 @@
+[package]
+name = "yoyopix-core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+yoyopix-signals = { path = "../yoyopix-signals" }
+yoyopix-algo = { path = "../yoyopix-algo" }
+bytemuck = { workspace = true }
+indexmap = { workspace = true }
+bitflags = { workspace = true }
+serde = { workspace = true }

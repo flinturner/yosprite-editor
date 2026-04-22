@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YoSprite - Pixel Art Editor</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #1a1a2e;
+        }
+        canvas {
+            width: 100%;
+            height: 100%;
+        }
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #e0e0e0;
+            font-family: sans-serif;
+            font-size: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        .loading img {
+            width: 64px;
+            height: 64px;
+            image-rendering: pixelated;
+        }
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+        @keyframes dots {
+            0%   { content: ''; }
+            25%  { content: '.'; }
+            50%  { content: '..'; }
+            75%  { content: '...'; }
+        }
+    </style>
+    <link data-trunk rel="copy-file" href="assets/loading-sprite.gif">
+    <link data-trunk rel="copy-file" href="assets/app_icon.ico">
+    <link data-trunk rel="copy-file" href="assets/icons/app_icon_192.png">
+    <link data-trunk rel="copy-file" href="assets/icons/app_icon_512.png">
+    <link data-trunk rel="copy-file" href="manifest.json">
+    <link data-trunk rel="copy-file" href="sw.js">
+    <link data-trunk rel="copy-file" href="auth_callback.html">
+    <link rel="icon" href="app_icon.ico">
+    <link rel="apple-touch-icon" href="app_icon_192.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <div id="loading_text" class="loading">
+        <img src="loading-sprite.gif" alt="">
+        <span>Loading YoSprite<span class="loading-dots"></span></span>
+    </div>
+    <canvas id="the_canvas_id"></canvas>
+    <script>
+    // Prevent browser from intercepting keyboard shortcuts the app needs.
+    // Without this, Ctrl+T opens a new tab, Ctrl+S opens Save dialog, etc.
+    document.addEventListener("keydown", function(e) {
+        // Ctrl/Cmd shortcuts the app uses
+        if (e.ctrlKey || e.metaKey) {
+            var key = e.key.toLowerCase();
+            // Ctrl+T/N/O/S/W/Z/Y/A/D/C/X/V and Ctrl+Shift+S/I
+            if ("tnoswzyad cxv'".indexOf(key) !== -1) {
+                e.preventDefault();
+            }
+        }
+        // F-keys used by the app: F3 (onion skin), F4 (tiled), F5 (CRT)
+        if (e.key === "F3" || e.key === "F4" || e.key === "F5") {
+            e.preventDefault();
+        }
+        // Backspace: prevent browser back-navigation
+        if (e.key === "Backspace") {
+            e.preventDefault();
+        }
+    }, { capture: true });
+    </script>
+    <script>
+    // PWA: Register service worker for all users (enables install prompt + offline)
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js')
+            .then(function(reg) {
+                console.log('YoSprite SW registered');
+
+                // Check for updates on every page load (short delay so
+                // the initial WASM load isn't competing for bandwidth)
+                setTimeout(function() {
+                    if (reg.active) {
+                        reg.active.postMessage({ type: 'CHECK_UPDATE' });
+                    }
+                }, 5000);
+
+                // Re-check every 30 minutes while the tab is open
+                setInterval(function() {
+                    if (reg.active) {
+                        reg.active.postMessage({ type: 'CHECK_UPDATE' });
+                    }
+                }, 30 * 60 * 1000);
+
+                // When coming back online, check immediately
+                window.addEventListener('online', function() {
+                    if (reg.active) {
+                        reg.active.postMessage({ type: 'CHECK_UPDATE' });
+                    }
+                });
+            })
+            .catch(function(e) { console.warn('SW registration failed:', e); });
+
+        // Listen for update notifications from SW
+        navigator.serviceWorker.addEventListener('message', function(event) {
+            if (event.data && event.data.type === 'UPDATE_AVAILABLE') {
+                console.log('Update available — flagging for app');
+                localStorage.setItem('yosprite_update_available', 'true');
+            }
+        });
+
+        // Also detect when the browser swaps to a new SW (belt-and-suspenders).
+        // hadController is false on first visit, so this only fires on updates.
+        var hadController = !!navigator.serviceWorker.controller;
+        navigator.serviceWorker.addEventListener('controllerchange', function() {
+            if (hadController) {
+                console.log('New SW activated — flagging update');
+                localStorage.setItem('yosprite_update_available', 'true');
+            }
+        });
+    }
+
+    // PWA install prompt: capture the event so the app can trigger it
+    window.yospriteInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', function(e) {
+        e.preventDefault();
+        window.yospriteInstallPrompt = e;
+        console.log('PWA install prompt captured');
+    });
+
+    // Detect if running as installed PWA (standalone mode)
+    window.yospriteIsPwa = window.matchMedia('(display-mode: standalone)').matches
+        || window.navigator.standalone === true;
+    </script>
+</body>
+</html>

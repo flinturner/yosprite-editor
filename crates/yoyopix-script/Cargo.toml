@@ -1,0 +1,9 @@
+[package]
+name = "yoyopix-script"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+yoyopix-core = { path = "../yoyopix-core" }
+yoyopix-undo = { path = "../yoyopix-undo" }
+yoyopix-tools = { path = "../yoyopix-tools" }

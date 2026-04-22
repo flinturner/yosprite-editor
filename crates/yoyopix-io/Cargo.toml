@@ -1,0 +1,14 @@
+[package]
+name = "yoyopix-io"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+yoyopix-core = { path = "../yoyopix-core" }
+yoyopix-render = { path = "../yoyopix-render" }
+thiserror = { workspace = true }
+image = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+flate2 = { workspace = true }
+zip = { workspace = true }

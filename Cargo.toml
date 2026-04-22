@@ -1,0 +1,71 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/yoyopix-core",
+    "crates/yoyopix-undo",
+    "crates/yoyopix-signals",
+    "crates/yoyopix-clipboard",
+    "crates/yoyopix-algo",
+    "crates/yoyopix-render",
+    "crates/yoyopix-io",
+    "crates/yoyopix-tools",
+    "crates/yoyopix-script",
+    "crates/yoyopix-ui",
+]
+
+[workspace.dependencies]
+egui = { version = "0.34", features = ["serde"] }
+eframe = { version = "0.34", default-features = false, features = ["default_fonts", "wgpu"] }
+wgpu = { version = "29", features = ["webgpu", "webgl"] }
+log = "0.4"
+env_logger = "0.11"
+thiserror = "2"
+bytemuck = { version = "1", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+indexmap = { version = "2", features = ["serde"] }
+bitflags = "2"
+image = { version = "0.25", default-features = false, features = ["png", "gif", "jpeg", "webp", "bmp", "tga", "ico"] }
+rfd = "0.15"
+flate2 = "1.0"
+web-sys = { version = "0.3", features = ["console", "HtmlCanvasElement", "Document", "Element", "Window", "HtmlElement", "HtmlIFrameElement", "CssStyleDeclaration", "Storage", "Navigator", "Blob", "BlobPropertyBag", "Request", "RequestInit", "Headers", "Response", "Location", "IdbFactory", "IdbOpenDbRequest", "IdbDatabase", "IdbTransaction", "IdbObjectStore", "IdbObjectStoreParameters", "IdbRequest", "IdbCursorWithValue", "IdbCursorDirection", "IdbIndex", "IdbIndexParameters", "IdbKeyRange", "IdbTransactionMode", "HtmlInputElement", "HtmlAnchorElement", "FileList", "File", "FileReader", "Url", "EventTarget", "Event", "MediaDevices", "MediaStream", "MediaStreamTrack", "MediaStreamConstraints", "DisplayMediaStreamConstraints", "HtmlVideoElement", "CanvasRenderingContext2d", "ImageData"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+ab_glyph = "0.2"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[package]
+name = "yoyopix"
+version = "0.1.0"
+edition = "2021"
+description = "A pixel art editor inspired by Aseprite"
+
+[dependencies]
+yoyopix-ui = { path = "crates/yoyopix-ui" }
+eframe = { workspace = true }
+egui = { workspace = true }
+log = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+env_logger = { workspace = true }
+image = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen-futures = { workspace = true }
+web-sys = { workspace = true }
+wasm-bindgen = { workspace = true }
+
+[target.'cfg(windows)'.build-dependencies]
+winres = "0.1"
+
+# ── WASM size optimization ──
+[profile.dev]
+strip = "debuginfo"  # strip debug symbols from dev builds (keeps WASM under 25 MB for wrangler)
+opt-level = 1        # basic optimizations — faster than "z" but still shrinks the binary
+
+[profile.release]
+opt-level = "z"      # optimize for size (vs "3" for speed)
+lto = true           # link-time optimization — strips dead code across all crates
+codegen-units = 1    # single codegen unit = better optimization
+strip = true         # strip debug symbols from binary

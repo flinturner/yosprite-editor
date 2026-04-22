@@ -1,0 +1,17 @@
+pub mod canvas;
+pub mod canvas_callback;
+pub mod toolbar;
+pub mod tool_options;
+pub mod color_bar;
+pub mod layer_panel;
+pub mod timeline;
+pub mod tileset_panel;
+pub mod home;
+pub mod debug;
+pub mod layer_style_dialog;
+pub mod mood_board_panel;
+pub mod preferences_dialog;
+pub mod pixelate_dialog;
+pub mod character_panel;
+pub mod shader_editor;
+pub mod reference_inspector;

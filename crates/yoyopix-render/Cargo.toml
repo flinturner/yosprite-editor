@@ -1,0 +1,12 @@
+[package]
+name = "yoyopix-render"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+yoyopix-core = { path = "../yoyopix-core" }
+yoyopix-algo = { path = "../yoyopix-algo" }
+bytemuck = { workspace = true }
+wgpu = { workspace = true }
+naga = { version = "29", features = ["wgsl-in"] }
+log = { workspace = true }

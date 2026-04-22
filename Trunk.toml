@@ -1,0 +1,22 @@
+[build]
+filehash = false
+
+[watch]
+ignore = [
+    "target",
+    "dist",
+    ".claude",
+    ".git",
+    "api",
+    "migrations",
+    "ideas",
+    "moodboard/out",
+    "Temp_Icons_Folder",
+    "npx",
+    "BUILD_NUMBER",
+]
+
+# wasm-opt: Trunk auto-downloads binaryen and runs wasm-opt on release builds.
+# "version_123" means Binaryen release 123. Trunk handles the rest.
+[tools]
+wasm_opt = "version_123"
